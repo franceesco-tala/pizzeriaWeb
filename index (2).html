@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizzeria Fiammetta – Pizza, bevande e dolci</title>
+  <meta name="description" content="Pizza napoletana con impasto a lunga lievitazione, bevande e dolci fatti in casa. Scopri il nostro menu.">
+
+  <!-- Font (se non si caricano, il sito usa i font di sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&display=swap" rel="stylesheet">
+
+  <!--
+    NOTA PER IL TEAM
+    Per ora tutto lo stile è qui dentro, così la pagina funziona subito.
+    In futuro si può spostare in css/stile.css e collegarlo con:
+    <link rel="stylesheet" href="css/stile.css">
+  -->
+  <style>
+    :root {
+      --verde: #1f3a2e;
+      --verde-chiaro: #2d5443;
+      --pomodoro: #c8321e;
+      --pomodoro-scuro: #a52513;
+      --farina: #f6f4ee;
+      --crosta: #e9b866;
+      --carbone: #1b1b19;
+      --grigio: #5d5d57;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--carbone);
+      background: var(--farina);
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--crosta); outline-offset: 3px; }
+
+    h1, h2, h3 { font-family: "Fraunces", Georgia, "Times New Roman", serif; line-height: 1.1; }
+    .contenitore { width: min(1120px, 92%); margin-inline: auto; }
+
+    /* ---------- Pulsanti ---------- */
+    .pulsante {
+      display: inline-block;
+      padding: .85rem 1.6rem;
+      border-radius: 999px;
+      background: var(--pomodoro);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .pulsante:hover { background: var(--pomodoro-scuro); }
+    .pulsante.secondario { background: transparent; border: 2px solid currentColor; }
+    .pulsante.secondario:hover { background: rgba(255,255,255,.14); }
+
+    /* ---------- Intestazione e navigazione ---------- */
+    header { background: var(--verde); color: var(--farina); }
+    .barra {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 1rem;
+      padding: 1.1rem 0;
+    }
+    .logo { font-family: "Fraunces", Georgia, serif; font-weight: 900; font-size: 1.5rem; text-decoration: none; }
+    nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.6rem; }
+    nav a { text-decoration: none; font-weight: 500; }
+    nav a:hover { color: var(--crosta); }
+
+    /* ---------- Parte verde iniziale (hero) ---------- */
+    .hero { background: var(--verde); color: #fff; padding: 1.5rem 0 4.5rem; }
+
+    /* Titolo e foto nella stessa area: il titolo sta davanti alle foto */
+    .hero-scena {
+      display: grid;
+      min-height: 520px;
+      align-items: center;
+      justify-items: center;
+    }
+    .hero-scena > * { grid-area: 1 / 1; }
+
+    /* Fila di foto una accanto all'altra, leggermente sfalsate */
+    .fila-foto {
+      display: flex; justify-content: center; gap: 1.2rem;
+      width: 100%;
+    }
+    .cornice {
+      position: relative; flex: 0 1 230px;
+      aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden;
+      background: var(--verde-chiaro);
+      border: 3px solid rgba(233, 184, 102, .55);
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: .8rem; text-align: center;
+      font-size: .85rem; color: rgba(255,255,255,.7);
+    }
+    .cornice:nth-child(even) { transform: translateY(34px); }
+    .cornice:nth-child(odd)  { transform: translateY(-20px); }
+    .cornice img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(.72);  /* scurisce un po' la foto per far leggere il titolo */
+    }
+
+    /* Titolo davanti alle foto */
+    .hero-testo { position: relative; z-index: 2; text-align: center; max-width: 760px; padding: 0 1rem; }
+    .hero-testo h1 {
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      font-weight: 900;
+      margin-bottom: 1.1rem;
+      text-shadow: 0 3px 24px rgba(0,0,0,.65), 0 1px 3px rgba(0,0,0,.6);
+    }
+    .hero-testo p {
+      font-size: 1.15rem; max-width: 46ch; margin: 0 auto 1.8rem;
+      text-shadow: 0 2px 14px rgba(0,0,0,.7);
+    }
+    .hero-testo .azioni { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+
+    /* ---------- Sezioni ---------- */
+    section { padding: 4.5rem 0; }
+    .hero { padding: 1.5rem 0 4.5rem; }
+    .titolo-sezione { font-size: clamp(2rem, 4vw, 2.9rem); margin-bottom: .8rem; }
+    .intro-sezione { max-width: 56ch; color: var(--grigio); margin-bottom: 2.5rem; }
+
+    /* ---------- Menu (3 schede) ---------- */
+    .schede { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+    .scheda {
+      background: #fff; border-radius: 18px; overflow: hidden;
+      border: 1px solid #e3dfd3; display: flex; flex-direction: column;
+    }
+    .scheda h3 { font-size: 1.7rem; margin-bottom: .4rem; }
+    .scheda .testo { padding: 1.4rem 1.5rem 1.8rem; display: flex; flex-direction: column; gap: .8rem; flex: 1; }
+    .scheda .testo p { color: var(--grigio); }
+    .scheda .pulsante { align-self: flex-start; margin-top: auto; }
+
+    .foto {
+      position: relative; aspect-ratio: 4 / 3;
+      display: grid; place-items: center; text-align: center;
+      font-size: .9rem; color: var(--grigio); padding: 1rem;
+      background: repeating-linear-gradient(45deg, #efe9d8, #efe9d8 12px, #f6f1e2 12px, #f6f1e2 24px);
+    }
+    .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    .zona-sviluppatore {
+      border: 2px dashed var(--pomodoro); border-radius: 12px;
+      padding: .9rem 1rem; font-size: .9rem; color: var(--pomodoro-scuro);
+      background: #fff6f3;
+    }
+
+    /* ---------- Come facciamo la pizza ---------- */
+    .qualita { background: #fff; border-block: 1px solid #e3dfd3; }
+    .punti { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+    .punti h3 { font-size: 1.4rem; margin-bottom: .5rem; }
+    .punti p { color: var(--grigio); }
+    .punti .simbolo { font-size: 2rem; margin-bottom: .6rem; }
+
+    /* ---------- Orari e dove siamo ---------- */
+    .info { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .orari { list-style: none; margin-top: 1rem; }
+    .orari li { display: flex; justify-content: space-between; gap: 1rem; padding: .65rem 0; border-bottom: 1px solid #ddd8c9; }
+    .contatti p { margin-top: .6rem; }
+    .mappa {
+      margin-top: 1.4rem; aspect-ratio: 16 / 9; border-radius: 14px;
+      display: grid; place-items: center; text-align: center; padding: 1rem;
+      background: #e9e5d6; color: var(--grigio); border: 2px dashed #bdb7a2;
+    }
+
+    /* ---------- Piè di pagina ---------- */
+    footer { background: var(--verde); color: var(--farina); padding: 2.5rem 0; }
+    footer .contenitore { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--crosta); }
+
+    /* ---------- Tablet ---------- */
+    @media (max-width: 860px) {
+      .info, .schede, .punti { grid-template-columns: 1fr; }
+      section { padding: 3rem 0; }
+
+      /* Sul cellulare: titolo sopra, foto sotto in due colonne */
+      .hero-scena { min-height: 0; gap: 2rem; }
+      .hero-scena > * { grid-area: auto; }
+      .hero-testo { order: 1; }
+      .fila-foto { order: 2; flex-wrap: wrap; }
+      .cornice { flex: 0 1 calc(50% - .6rem); }
+      .cornice:nth-child(even), .cornice:nth-child(odd) { transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =====================================================
+       INTESTAZIONE + MENU DI NAVIGAZIONE
+       I link portano ai file dei tre sviluppatori.
+       (Non cambiare i nomi dei file senza avvisare il team)
+       ===================================================== -->
+  <header>
+    <div class="contenitore barra">
+      <a class="logo" href="index.html">Fiammetta</a>
+      <nav aria-label="Menu principale">
+        <ul>
+          <li><a href="menu-pizze.html">Pizze</a></li>
+          <li><a href="menu-bevande.html">Bevande</a></li>
+          <li><a href="menu-dolci.html">Dolci</a></li>
+          <li><a href="#contatti">Dove siamo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =====================================================
+         PARTE VERDE INIZIALE
+         FOTO: salva le tue immagini con questi nomi e caricale
+         nella cartella "img" della repository:
+            img/pizza1.png   img/pizza2.png
+            img/pizza3.png   img/pizza4.png
+         Compaiono da sole al posto dei riquadri.
+         Vuoi più o meno foto? Copia o cancella un blocco
+         <div class="cornice"> ... </div>
+         ===================================================== -->
+    <section class="hero">
+      <div class="contenitore hero-scena">
+
+        <!-- FOTO (stanno dietro al titolo) -->
+        <div class="fila-foto">
+          <div class="cornice">
+            Spazio foto: img/pizza1.png
+            <img src="img/pizza1.png" alt="Pizza della casa" onerror="this.remove()">
+          </div>
+          <div class="cornice">
+            Spazio foto: img/pizza2.png
+            <img src="img/pizza2.png" alt="Pizza appena sfornata" onerror="this.remove()">
+          </div>
+          <div class="cornice">
+            Spazio foto: img/pizza3.png
+            <img src="img/pizza3.png" alt="Il nostro forno" onerror="this.remove()">
+          </div>
+          <div class="cornice">
+            Spazio foto: img/pizza4.png
+            <img src="img/pizza4.png" alt="Ingredienti freschi" onerror="this.remove()">
+          </div>
+        </div>
+
+        <!-- TITOLO E DESCRIZIONE (stanno davanti alle foto) -->
+        <div class="hero-testo">
+          <h1>La pizza che sa di casa, cotta come una volta.</h1>
+          <p>Pizza napoletana con farina macinata a pietra, pomodoro dolce e mozzarella fresca. Sfoglia i menu e vieni a trovarci.</p>
+          <div class="azioni">
+            <a class="pulsante" href="menu-pizze.html">Vedi le pizze</a>
+            <a class="pulsante secondario" href="#menu">Tutto il menu</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SEZIONE MENU – QUI SI COLLEGANO I LAVORI DEI 3 SVILUPPATORI
+         Ogni sviluppatore lavora SOLO nel proprio file e nella propria scheda.
+         ===================================================== -->
+    <section id="menu">
+      <div class="contenitore">
+        <h2 class="titolo-sezione">Il nostro menu</h2>
+        <p class="intro-sezione">Scegli una categoria per vedere piatti, ingredienti e prezzi.</p>
+
+        <div class="schede">
+
+          <!-- ===== INIZIO SCHEDA SVILUPPATORE 1: PIZZE ===== -->
+          <article class="scheda">
+            <div class="foto">
+              Foto delle pizze (img/menu-pizze.jpg)
+              <img src="img/menu-pizze.jpg" alt="Le nostre pizze" onerror="this.remove()">
+            </div>
+            <div class="testo">
+              <h3>Pizze</h3>
+              <p>Classiche, bianche e speciali della casa.</p>
+
+              <!-- SVILUPPATORE 1: se vuoi, inserisci qui un'anteprima (es. 3 pizze) -->
+              <div class="zona-sviluppatore">
+                Zona Sviluppatore 1: anteprima pizze (facoltativa).<br>
+                Il menu completo va nel file <strong>menu-pizze.html</strong>.
+              </div>
+
+              <a class="pulsante" href="menu-pizze.html">Apri il menu pizze</a>
+            </div>
+          </article>
+          <!-- ===== FINE SCHEDA SVILUPPATORE 1 ===== -->
+
+          <!-- ===== INIZIO SCHEDA SVILUPPATORE 2: BEVANDE ===== -->
+          <article class="scheda">
+            <div class="foto">
+              Foto delle bevande (img/menu-bevande.jpg)
+              <img src="img/menu-bevande.jpg" alt="Le nostre bevande" onerror="this.remove()">
+            </div>
+            <div class="testo">
+              <h3>Bevande</h3>
+              <p>Birre artigianali, vini e bibite.</p>
+
+              <!-- SVILUPPATORE 2: se vuoi, inserisci qui un'anteprima (es. 3 bevande) -->
+              <div class="zona-sviluppatore">
+                Zona Sviluppatore 2: anteprima bevande (facoltativa).<br>
+                Il menu completo va nel file <strong>menu-bevande.html</strong>.
+              </div>
+
+              <a class="pulsante" href="menu-bevande.html">Apri il menu bevande</a>
+            </div>
+          </article>
+          <!-- ===== FINE SCHEDA SVILUPPATORE 2 ===== -->
+
+          <!-- ===== INIZIO SCHEDA SVILUPPATORE 3: DOLCI ===== -->
+          <article class="scheda">
+            <div class="foto">
+              Foto dei dolci (img/menu-dolci.jpg)
+              <img src="img/menu-dolci.jpg" alt="I nostri dolci" onerror="this.remove()">
+            </div>
+            <div class="testo">
+              <h3>Dolci</h3>
+              <p>Dessert fatti in casa, dal tiramisù ai dolci al cucchiaio.</p>
+
+              <!-- SVILUPPATORE 3: se vuoi, inserisci qui un'anteprima (es. 3 dolci) -->
+              <div class="zona-sviluppatore">
+                Zona Sviluppatore 3: anteprima dolci (facoltativa).<br>
+                Il menu completo va nel file <strong>menu-dolci.html</strong>.
+              </div>
+
+              <a class="pulsante" href="menu-dolci.html">Apri il menu dolci</a>
+            </div>
+          </article>
+          <!-- ===== FINE SCHEDA SVILUPPATORE 3 ===== -->
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         COME FACCIAMO LA PIZZA
+         ===================================================== -->
+    <section class="qualita">
+      <div class="contenitore">
+        <h2 class="titolo-sezione">Come facciamo la nostra pizza</h2>
+        <p class="intro-sezione">Pochi ingredienti, scelti bene e lavorati con tempo.</p>
+        <div class="punti">
+          <div>
+            <div class="simbolo" aria-hidden="true">🌾</div>
+            <h3>Impasto di 48 ore</h3>
+            <p>Lievita lentamente per restare leggero e digeribile, con il bordo alto e alveolato.</p>
+          </div>
+          <div>
+            <div class="simbolo" aria-hidden="true">🍅</div>
+            <h3>Ingredienti scelti</h3>
+            <p>Pomodoro dolce, mozzarella fresca del giorno e basilico colto la mattina.</p>
+          </div>
+          <div>
+            <div class="simbolo" aria-hidden="true">🔥</div>
+            <h3>Forno a legna</h3>
+            <p>Novanta secondi a 450 °C: crosta croccante fuori e morbida dentro.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         ORARI E DOVE SIAMO
+         MODIFICA: sostituisci i dati di esempio con quelli veri.
+         ===================================================== -->
+    <section id="contatti">
+      <div class="contenitore info">
+        <div>
+          <h2 class="titolo-sezione">Orari</h2>
+          <ul class="orari">
+            <li><span>Lunedì</span><span>Chiuso</span></li>
+            <li><span>Martedì – Giovedì</span><span>18:30 – 23:00</span></li>
+            <li><span>Venerdì – Sabato</span><span>12:00 – 14:30 / 18:30 – 00:00</span></li>
+            <li><span>Domenica</span><span>12:00 – 23:00</span></li>
+          </ul>
+        </div>
+
+        <div class="contatti">
+          <h2 class="titolo-sezione">Dove siamo</h2>
+          <p>Via Esempio 12, 00000 Città</p>
+          <p>Telefono: <a href="tel:+390000000000">00 0000 0000</a></p>
+          <p>Email: <a href="mailto:info@fiammetta.example">info@fiammetta.example</a></p>
+          <div class="mappa">Spazio per la mappa (Google Maps: Condividi → Incorpora una mappa → incolla qui l'iframe)</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       PIÈ DI PAGINA
+       ===================================================== -->
+  <footer>
+    <div class="contenitore">
+      <span>© 2026 Pizzeria Fiammetta</span>
+      <span>
+        <a href="menu-pizze.html">Pizze</a> ·
+        <a href="menu-bevande.html">Bevande</a> ·
+        <a href="menu-dolci.html">Dolci</a>
+      </span>
+    </div>
+  </footer>
+
+</body>
+</html>
