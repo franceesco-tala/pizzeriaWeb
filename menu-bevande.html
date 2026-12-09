@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Bevande – Pizzeria Fiammetta</title>
+  <meta name="description" content="Le bevande della Pizzeria Fiammetta: birra alla spina, vino della casa e le bibite di sempre.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&display=swap" rel="stylesheet">
+
+  <!--
+    MENU BEVANDE (Sviluppatore 2)
+    FOTO: ogni bevanda ha il suo spazio. Salva le immagini nella cartella "img"
+    con questi nomi: bevanda1.png, bevanda2.png ... bevanda9.png
+
+    PER AGGIUNGERE UNA BEVANDA: copia un blocco <article class="bevanda"> ... </article>,
+    cambia nome, descrizione, prezzi e il nome dell'immagine (es. bevanda10.png).
+  -->
+  <style>
+    :root {
+      --verde: #1f3a2e;
+      --verde-chiaro: #2d5443;
+      --pomodoro: #c8321e;
+      --pomodoro-scuro: #a52513;
+      --farina: #f6f4ee;
+      --crosta: #e9b866;
+      --carbone: #1b1b19;
+      --grigio: #5d5d57;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--carbone);
+      background: var(--farina);
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--crosta); outline-offset: 3px; }
+
+    h1, h2, h3 { font-family: "Fraunces", Georgia, "Times New Roman", serif; line-height: 1.1; }
+    .contenitore { width: min(1120px, 92%); margin-inline: auto; }
+
+    /* ---------- Intestazione ---------- */
+    header { background: var(--verde); color: var(--farina); }
+    .barra {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 1rem; padding: 1.1rem 0;
+    }
+    .logo { font-family: "Fraunces", Georgia, serif; font-weight: 900; font-size: 1.5rem; text-decoration: none; }
+    nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.6rem; }
+    nav a { text-decoration: none; font-weight: 500; }
+    nav a:hover { color: var(--crosta); }
+    nav a[aria-current="page"] { color: var(--crosta); border-bottom: 2px solid var(--crosta); }
+
+    /* ---------- Titolo pagina ---------- */
+    .testata { background: var(--verde); color: #fff; padding: 2.5rem 0 3.5rem; text-align: center; }
+    .testata h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 900; margin-bottom: .8rem; }
+    .testata p { max-width: 52ch; margin: 0 auto; opacity: .9; font-size: 1.1rem; }
+
+    /* ---------- Sezioni ---------- */
+    section { padding: 3.5rem 0 1rem; }
+    .titolo-sezione { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: .5rem; }
+    .intro-sezione { color: var(--grigio); margin-bottom: 2rem; max-width: 56ch; }
+
+    .elenco { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+
+    /* ---------- Scheda bevanda ---------- */
+    .bevanda {
+      background: #fff; border-radius: 18px; overflow: hidden;
+      border: 1px solid #e3dfd3; display: flex; flex-direction: column;
+    }
+    .foto {
+      position: relative; aspect-ratio: 4 / 3;
+      display: grid; place-items: center; text-align: center;
+      font-size: .85rem; color: var(--grigio); padding: 1rem;
+      background: repeating-linear-gradient(45deg, #efe9d8, #efe9d8 12px, #f6f1e2 12px, #f6f1e2 24px);
+    }
+    .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    .dettagli { padding: 1.2rem 1.4rem 1.5rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+    .dettagli h3 { font-size: 1.45rem; }
+    .descrizione { color: var(--grigio); font-size: .97rem; }
+
+    /* Elenco formati e prezzi (es. 0,2 l — € 3,00) */
+    .prezzi { list-style: none; margin-top: auto; padding-top: .6rem; }
+    .prezzi li {
+      display: flex; justify-content: space-between; gap: 1rem;
+      padding: .45rem 0; border-top: 1px dashed #ddd8c9;
+    }
+    .prezzi .misura { color: var(--grigio); }
+    .prezzi .costo { font-weight: 700; color: var(--pomodoro); white-space: nowrap; }
+
+    /* ---------- Note ---------- */
+    .note { margin: 3rem 0 1rem; padding: 1.2rem 1.4rem; background: #fff; border: 1px solid #e3dfd3; border-radius: 14px; color: var(--grigio); font-size: .95rem; }
+    .note strong { color: var(--carbone); }
+    .torna { display: inline-block; margin: 1.5rem 0 3.5rem; font-weight: 700; color: var(--pomodoro); text-decoration: none; }
+    .torna:hover { color: var(--pomodoro-scuro); text-decoration: underline; }
+
+    /* ---------- Piè di pagina ---------- */
+    footer { background: var(--verde); color: var(--farina); padding: 2.5rem 0; }
+    footer .contenitore { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--crosta); }
+
+    @media (max-width: 960px) { .elenco { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .elenco { grid-template-columns: 1fr; } }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="contenitore barra">
+      <a class="logo" href="index.html">Fiammetta</a>
+      <nav aria-label="Menu principale">
+        <ul>
+          <li><a href="menu-pizze.html">Pizze</a></li>
+          <li><a href="menu-bevande.html" aria-current="page">Bevande</a></li>
+          <li><a href="menu-dolci.html">Dolci</a></li>
+          <li><a href="index.html#contatti">Dove siamo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="testata">
+    <div class="contenitore">
+      <h1>Le nostre bevande</h1>
+      <p>Birra alla spina, vino della casa e le bibite di sempre, per accompagnare la pizza.</p>
+    </div>
+  </div>
+
+  <main class="contenitore">
+
+    <!-- =====================================================
+         BIRRA ALLA SPINA  (immagini bevanda1.png e bevanda2.png)
+         ===================================================== -->
+    <section>
+      <h2 class="titolo-sezione">Birra alla spina</h2>
+      <p class="intro-sezione">Servita fresca, nel bicchiere che preferisci.</p>
+
+      <div class="elenco">
+
+        <article class="bevanda">
+          <div class="foto">
+            Spazio foto: img/bevanda1.png
+            <img src="img/bevanda1.png" alt="Birra bionda alla spina" onerror="this.remove()">
+          </div>
+          <div class="dettagli">
+            <h3>Bionda</h3>
+            <p class="descrizione">Leggera e dissetante, dal gusto pulito. Perfetta con le pizze classiche.</p>
+            <ul class="prezzi">
+              <li><span class="misura">Piccola 0,2 l</span><span class="costo">€ 3,00</span></li>
+              <li><span class="misura">Media 0,4 l</span><span class="costo">€ 5,00</span></li>
+              <li><span class="misura">Grande 0,5 l</span><span class="costo">€ 6,00</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="bevanda">
+          <div class="foto">
+            Spazio foto: img/bevanda2.png
+            <img src="img/bevanda2.png" alt="Birra rossa alla spina" onerror="this.remove()">
+          </div>
+          <div class="dettagli">
+            <h3>Rossa</h3>
+            <p class="descrizione">Ambrata e più corposa, con note di malto tostato. Ottima con le pizze speciali.</p>
+            <ul class="prezzi">
+              <li><span class="misura">Piccola 0,2 l</span><span class="costo">€ 3,50</span></li>
+              <li><span class="misura">Media 0,4 l</span><span class="costo">€ 5,50</span></li>
+              <li><span class="misura">Grande 0,5 l</span><span class="costo">€ 6,50</span></li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         VINO DELLA CASA  (immagini bevanda3.png e bevanda4.png)
+         ===================================================== -->
+    <section>
+      <h2 class="titolo-sezione">Vino della casa</h2>
+      <p class="intro-sezione">Sfuso, servito in caraffa. Si ordina a quartino, a mezzo litro o al litro.</p>
+
+      <div class="elenco">
+
+        <article class="bevanda">
+          <div class="foto">
+            Spazio foto: img/bevanda3.png
+            <img src="img/bevanda3.png" alt="Vino rosso della casa" onerror="this.remove()">
+          </div>
+          <div class="dettagli">
+            <h3>Rosso della casa</h3>
+            <p class="descrizione">Rosso fruttato e morbido, di media struttura.</p>
+            <ul class="prezzi">
+              <li><span class="misura">Calice 0,15 l</span><span class="costo">€ 3,00</span></li>
+              <li><span class="misura">Quartino 0,25 l</span><span class="costo">€ 3,50</span></li>
+              <li><span class="misura">Mezzo litro</span><span class="costo">€ 6,00</span></li>
+              <li><span class="misura">Litro</span><span class="costo">€ 11,00</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="bevanda">
+          <div class="foto">
+            Spazio foto: img/bevanda4.png
+            <img src="img/bevanda4.png" alt="Vino bianco della casa" onerror="this.remove()">
+          </div>
+          <div class="dettagli">
+            <h3>Bianco della casa</h3>
+            <p class="descrizione">Bianco fresco e profumato, secco e di facile beva.</p>
+            <ul class="prezzi">
+              <li><span class="misura">Calice 0,15 l</span><span class="costo">€ 3,00</span></li>
+              <li><span class="misura">Quartino 0,25 l</span><span class="costo">€ 3,50</span></li>
+              <li><span class="misura">Mezzo litro</span><span class="costo">€ 6,00</span></li>
+              <li><span class="misura">Litro</span><span class="costo">€ 11,00</span></li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         BEVANDE CLASSICHE  (immagini da bevanda5.png a bevanda9.png)
+         ===================================================== -->
+    <section>
+      <h2 class="titolo-sezione">Bevande classiche</h2>
+      <p class="intro-sezione">Acqua e bibite di sempre.</p>
+
+      <div class="elenco">
+
+        <article class="bevanda">
+          <div class="foto">
+            Spazio foto: img/bevanda5.png
+            <img src="img/bevanda5.png" alt="Acqua naturale e frizzante" onerror="this.remove()">
+          </div>
+          <div class="dettagli">
+            <h3>Acqua</h3>
+            <p class="descrizione">Naturale o frizzante, in bottiglia di vetro.</p>
+            <ul class="prezzi">
+              <li><span class="misura">Mezzo litro</span><span class="costo">€ 1,50</span></li>
+              <li><span class="misura">Bottiglia 0,75 l</span><span class="costo">€ 2,50</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="bevanda">
+          <div class="foto">
+            Spazio foto: img/bevanda6.png
+            <img src="img/bevanda6.png" alt="Cola" onerror="this.remove()">
+          </div>
+          <div class="dettagli">
+            <h3>Cola</h3>
+            <p class="descrizione">Servita fredda, con ghiaccio e limone su richiesta.</p>
+            <ul class="prezzi">
+              <li><span class="misura">Bottiglia 33 cl</span><span class="costo">€ 3,00</span></li>
+              <li><span class="misura">Alla spina 0,4 l</span><span class="costo">€ 3,50</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="bevanda">
+          <div class="foto">
+            Spazio foto: img/bevanda7.png
+            <img src="img/bevanda7.png" alt="Aranciata" onerror="this.remove()">
+          </div>
+          <div class="dettagli">
+            <h3>Aranciata</h3>
+            <p class="descrizione">Dolce e frizzante, con vera arancia.</p>
+            <ul class="prezzi">
+              <li><span class="misura">Bottiglia 33 cl</span><span class="costo">€ 3,00</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="bevanda">
+          <div class="foto">
+            Spazio foto: img/bevanda8.png
+            <img src="img/bevanda8.png" alt="Limonata" onerror="this.remove()">
+          </div>
+          <div class="dettagli">
+            <h3>Limonata</h3>
+            <p class="descrizione">Fresca e leggermente aspra, ideale d'estate.</p>
+            <ul class="prezzi">
+              <li><span class="misura">Bottiglia 33 cl</span><span class="costo">€ 3,00</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="bevanda">
+          <div class="foto">
+            Spazio foto: img/bevanda9.png
+            <img src="img/bevanda9.png" alt="Tè freddo" onerror="this.remove()">
+          </div>
+          <div class="dettagli">
+            <h3>Tè freddo</h3>
+            <p class="descrizione">Al limone o alla pesca.</p>
+            <ul class="prezzi">
+              <li><span class="misura">Bottiglia 33 cl</span><span class="costo">€ 3,00</span></li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <div class="note">
+      <p><strong>Caffè e amari:</strong> caffè € 1,50 · amaro o limoncello € 3,50.</p>
+      <p style="margin-top:.5rem"><strong>Importante:</strong> la vendita di bevande alcoliche è vietata ai minori di 18 anni.</p>
+    </div>
+
+    <a class="torna" href="index.html">← Torna alla pagina principale</a>
+
+  </main>
+
+  <footer>
+    <div class="contenitore">
+      <span>© 2026 Pizzeria Fiammetta</span>
+      <span>
+        <a href="menu-pizze.html">Pizze</a> ·
+        <a href="menu-bevande.html">Bevande</a> ·
+        <a href="menu-dolci.html">Dolci</a>
+      </span>
+    </div>
+  </footer>
+
+</body>
+</html>
