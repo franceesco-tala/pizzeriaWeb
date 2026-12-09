@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Pizze – Pizzeria Fiammetta</title>
+  <meta name="description" content="Le pizze della Pizzeria Fiammetta: classiche e speciali, con impasto a lunga lievitazione e ingredienti freschi.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&display=swap" rel="stylesheet">
+
+  <!--
+    MENU PIZZE (Sviluppatore 1)
+    FOTO: ogni pizza ha il suo spazio. Salva le immagini nella cartella "img"
+    con questi nomi: pizza5.png, pizza6.png ... pizza14.png
+    (pizza1-4 sono usate nella pagina principale)
+
+    PER AGGIUNGERE UNA PIZZA: copia un blocco <article class="pizza"> ... </article>,
+    cambia nome, ingredienti, prezzo e il nome dell'immagine (es. pizza15.png).
+  -->
+  <style>
+    :root {
+      --verde: #1f3a2e;
+      --verde-chiaro: #2d5443;
+      --pomodoro: #c8321e;
+      --pomodoro-scuro: #a52513;
+      --farina: #f6f4ee;
+      --crosta: #e9b866;
+      --carbone: #1b1b19;
+      --grigio: #5d5d57;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--carbone);
+      background: var(--farina);
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--crosta); outline-offset: 3px; }
+
+    h1, h2, h3 { font-family: "Fraunces", Georgia, "Times New Roman", serif; line-height: 1.1; }
+    .contenitore { width: min(1120px, 92%); margin-inline: auto; }
+
+    /* ---------- Intestazione ---------- */
+    header { background: var(--verde); color: var(--farina); }
+    .barra {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 1rem; padding: 1.1rem 0;
+    }
+    .logo { font-family: "Fraunces", Georgia, serif; font-weight: 900; font-size: 1.5rem; text-decoration: none; }
+    nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.6rem; }
+    nav a { text-decoration: none; font-weight: 500; }
+    nav a:hover { color: var(--crosta); }
+    nav a[aria-current="page"] { color: var(--crosta); border-bottom: 2px solid var(--crosta); }
+
+    /* ---------- Titolo pagina ---------- */
+    .testata { background: var(--verde); color: #fff; padding: 2.5rem 0 3.5rem; text-align: center; }
+    .testata h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 900; margin-bottom: .8rem; }
+    .testata p { max-width: 52ch; margin: 0 auto; opacity: .9; font-size: 1.1rem; }
+
+    /* ---------- Sezioni ---------- */
+    section { padding: 3.5rem 0 1rem; }
+    .titolo-sezione { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: .5rem; }
+    .intro-sezione { color: var(--grigio); margin-bottom: 2rem; max-width: 56ch; }
+
+    .elenco { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+
+    /* ---------- Scheda pizza ---------- */
+    .pizza {
+      background: #fff; border-radius: 18px; overflow: hidden;
+      border: 1px solid #e3dfd3; display: flex; flex-direction: column;
+    }
+    .foto {
+      position: relative; aspect-ratio: 4 / 3;
+      display: grid; place-items: center; text-align: center;
+      font-size: .85rem; color: var(--grigio); padding: 1rem;
+      background: repeating-linear-gradient(45deg, #efe9d8, #efe9d8 12px, #f6f1e2 12px, #f6f1e2 24px);
+    }
+    .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    .dettagli { padding: 1.2rem 1.4rem 1.5rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+    .riga { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .dettagli h3 { font-size: 1.45rem; }
+    .prezzo { font-weight: 700; font-size: 1.25rem; color: var(--pomodoro); white-space: nowrap; }
+    .ingredienti { color: var(--grigio); font-size: .97rem; }
+
+    .etichette { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; padding-top: .5rem; }
+    .etichetta {
+      font-size: .78rem; font-weight: 700; padding: .2rem .65rem; border-radius: 999px;
+      background: #eef3ee; color: var(--verde);
+    }
+    .etichetta.piccante { background: #fbe6e1; color: var(--pomodoro-scuro); }
+
+    /* ---------- Note ---------- */
+    .note { margin: 3rem 0 1rem; padding: 1.2rem 1.4rem; background: #fff; border: 1px solid #e3dfd3; border-radius: 14px; color: var(--grigio); font-size: .95rem; }
+    .note strong { color: var(--carbone); }
+    .torna { display: inline-block; margin: 1.5rem 0 3.5rem; font-weight: 700; color: var(--pomodoro); text-decoration: none; }
+    .torna:hover { color: var(--pomodoro-scuro); text-decoration: underline; }
+
+    /* ---------- Piè di pagina ---------- */
+    footer { background: var(--verde); color: var(--farina); padding: 2.5rem 0; }
+    footer .contenitore { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--crosta); }
+
+    @media (max-width: 960px) { .elenco { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .elenco { grid-template-columns: 1fr; } }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="contenitore barra">
+      <a class="logo" href="index.html">Fiammetta</a>
+      <nav aria-label="Menu principale">
+        <ul>
+          <li><a href="menu-pizze.html" aria-current="page">Pizze</a></li>
+          <li><a href="menu-bevande.html">Bevande</a></li>
+          <li><a href="menu-dolci.html">Dolci</a></li>
+          <li><a href="index.html#contatti">Dove siamo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="testata">
+    <div class="contenitore">
+      <h1>Le nostre pizze</h1>
+      <p>Impasto di 48 ore, pomodoro dolce e mozzarella fresca. Cotte nel forno a legna in novanta secondi.</p>
+    </div>
+  </div>
+
+  <main class="contenitore">
+
+    <!-- =====================================================
+         LE CLASSICHE  (immagini da pizza5.png a pizza9.png)
+         ===================================================== -->
+    <section>
+      <h2 class="titolo-sezione">Le classiche</h2>
+      <p class="intro-sezione">Le ricette di sempre, semplici e fatte bene.</p>
+
+      <div class="elenco">
+
+        <article class="pizza">
+          <div class="foto">
+            Spazio foto: img/pizza5.png
+            <img src="img/pizza5.png" alt="Pizza Margherita" onerror="this.remove()">
+          </div>
+          <div class="dettagli">
+            <div class="riga"><h3>Margherita</h3><span class="prezzo">€ 6,50</span></div>
+            <p class="ingredienti">Pomodoro, mozzarella fiordilatte, basilico fresco, olio extravergine.</p>
+            <div class="etichette"><span class="etichetta">Vegetariana</span></div>
+          </div>
+        </article>
+
+        <article class="pizza">
+          <div class="foto">
+            Spazio foto: img/pizza6.png
+            <img src="img/pizza6.png" alt="Pizza Marinara" onerror="this.remove()">
+          </div>
+          <div class="dettagli">
+            <div class="riga"><h3>Marinara</h3><span class="prezzo">€ 5,50</span></div>
+            <p class="ingredienti">Pomodoro, aglio, origano, olio extravergine. Senza formaggio.</p>
+            <div class="etichette"><span class="etichetta">Vegana</span></div>
+          </div>
+        </article>
+
+        <article class="pizza">
+          <div class="foto">
+            Spazio foto: img/pizza7.png
+            <img src="img/pizza7.png" alt="Pizza Napoli" onerror="this.remove()">
+          </div>
+          <div class="dettagli">
+            <div class="riga"><h3>Napoli</h3><span class="prezzo">€ 8,00</span></div>
+            <p class="ingredienti">Pomodoro, mozzarella, acciughe del Cantabrico, capperi, origano.</p>
+          </div>
+        </article>
+
+        <article class="pizza">
+          <div class="foto">
+            Spazio foto: img/pizza8.png
+            <img src="img/pizza8.png" alt="Pizza Bufalina" onerror="this.remove()">
+          </div>
+          <div class="dettagli">
+            <div class="riga"><h3>Bufalina</h3><span class="prezzo">€ 9,50</span></div>
+            <p class="ingredienti">Pomodoro, mozzarella di bufala campana, basilico, olio extravergine.</p>
+            <div class="etichette"><span class="etichetta">Vegetariana</span></div>
+          </div>
+        </article>
+
+        <article class="pizza">
+          <div class="foto">
+            Spazio foto: img/pizza9.png
+            <img src="img/pizza9.png" alt="Pizza Diavola" onerror="this.remove()">
+          </div>
+          <div class="dettagli">
+            <div class="riga"><h3>Diavola</h3><span class="prezzo">€ 8,50</span></div>
+            <p class="ingredienti">Pomodoro, mozzarella, salame piccante, olio al peperoncino.</p>
+            <div class="etichette"><span class="etichetta piccante">Piccante</span></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         LE SPECIALI  (immagini da pizza10.png a pizza14.png)
+         ===================================================== -->
+    <section>
+      <h2 class="titolo-sezione">Le speciali della casa</h2>
+      <p class="intro-sezione">Le nostre combinazioni preferite, più ricche e golose.</p>
+
+      <div class="elenco">
+
+        <article class="pizza">
+          <div class="foto">
+            Spazio foto: img/pizza10.png
+            <img src="img/pizza10.png" alt="Pizza Quattro Formaggi" onerror="this.remove()">
+          </div>
+          <div class="dettagli">
+            <div class="riga"><h3>Quattro Formaggi</h3><span class="prezzo">€ 9,00</span></div>
+            <p class="ingredienti">Mozzarella, gorgonzola, taleggio, parmigiano reggiano.</p>
+            <div class="etichette"><span class="etichetta">Vegetariana</span></div>
+          </div>
+        </article>
+
+        <article class="pizza">
+          <div class="foto">
+            Spazio foto: img/pizza11.png
+            <img src="img/pizza11.png" alt="Pizza Capricciosa" onerror="this.remove()">
+          </div>
+          <div class="dettagli">
+            <div class="riga"><h3>Capricciosa</h3><span class="prezzo">€ 9,50</span></div>
+            <p class="ingredienti">Pomodoro, mozzarella, prosciutto cotto, funghi, carciofini, olive nere.</p>
+          </div>
+        </article>
+
+        <article class="pizza">
+          <div class="foto">
+            Spazio foto: img/pizza12.png
+            <img src="img/pizza12.png" alt="Pizza Prosciutto e Funghi" onerror="this.remove()">
+          </div>
+          <div class="dettagli">
+            <div class="riga"><h3>Prosciutto e Funghi</h3><span class="prezzo">€ 8,50</span></div>
+            <p class="ingredienti">Pomodoro, mozzarella, prosciutto cotto, funghi champignon.</p>
+          </div>
+        </article>
+
+        <article class="pizza">
+          <div class="foto">
+            Spazio foto: img/pizza13.png
+            <img src="img/pizza13.png" alt="Pizza Ortolana" onerror="this.remove()">
+          </div>
+          <div class="dettagli">
+            <div class="riga"><h3>Ortolana</h3><span class="prezzo">€ 8,50</span></div>
+            <p class="ingredienti">Pomodoro, mozzarella, zucchine, melanzane, peperoni grigliati.</p>
+            <div class="etichette"><span class="etichetta">Vegetariana</span></div>
+          </div>
+        </article>
+
+        <article class="pizza">
+          <div class="foto">
+            Spazio foto: img/pizza14.png
+            <img src="img/pizza14.png" alt="Pizza Salsiccia e Friarielli" onerror="this.remove()">
+          </div>
+          <div class="dettagli">
+            <div class="riga"><h3>Salsiccia e Friarielli</h3><span class="prezzo">€ 10,00</span></div>
+            <p class="ingredienti">Mozzarella, salsiccia fresca, friarielli saltati in padella, provola affumicata.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <div class="note">
+      <p><strong>Aggiunte:</strong> mozzarella di bufala € 2,00 · prosciutto crudo € 2,50 · ingrediente extra € 1,00 · impasto integrale € 1,50.</p>
+      <p style="margin-top:.5rem"><strong>Allergeni:</strong> le pizze contengono glutine e latticini. Chiedi al personale per l'elenco completo.</p>
+    </div>
+
+    <a class="torna" href="index.html">← Torna alla pagina principale</a>
+
+  </main>
+
+  <footer>
+    <div class="contenitore">
+      <span>© 2026 Pizzeria Fiammetta</span>
+      <span>
+        <a href="menu-pizze.html">Pizze</a> ·
+        <a href="menu-bevande.html">Bevande</a> ·
+        <a href="menu-dolci.html">Dolci</a>
+      </span>
+    </div>
+  </footer>
+
+</body>
+</html>
